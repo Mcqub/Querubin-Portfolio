@@ -1,5 +1,9 @@
 # Querubin · Portfolio
 
+The personal portfolio of **Maria Celeste Querubin M. San Juan**, an Information Technology student.
+It is a scrollable, mobile-responsive website with a light RPG theme: a pixel-art character walks a
+side trail as you scroll through each "level".
+
 ## Features
 
 - **Side-trail journey:** the character follows your scroll position between four milestones, with a speech bubble for each section. Milestones are clickable.
