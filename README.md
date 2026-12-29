@@ -49,3 +49,8 @@ In VS Code, the Live Server extension reloads the page as you edit.
 ## Note
 
 The contact form opens the visitor's email app with the message filled in; the site has no backend.
+
+## Branch rules
+
+- `development`: every new feature or fix branch is merged here.
+- `main`: released version. It only accepts a pull request from `development`.

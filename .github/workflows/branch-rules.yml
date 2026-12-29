@@ -1,0 +1,21 @@
+# Only the development branch of this repository may be merged into main.
+name: Branch rules
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+permissions: {}
+jobs:
+  only-development:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the source branch
+        env:
+          SOURCE: ${{ github.head_ref }}
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          if [ "$SOURCE" != "development" ] || [ "$SOURCE_REPO" != "$THIS_REPO" ]; then
+            echo "Merge into development instead. Only development can be merged into main."
+            exit 1
+          fi
