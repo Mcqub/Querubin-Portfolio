@@ -20,26 +20,48 @@
 
 ## Built with
 
-- HTML5
-- CSS3 (Grid, Flexbox, custom properties)
-- Vanilla JavaScript
-- SVG for the trail and character
+- TypeScript and React
+- Vite
+- Tailwind CSS
+- ESLint
+- GitHub Actions and Dependabot
+- Docker and Nginx
 - Plus Jakarta Sans and JetBrains Mono (Google Fonts)
-
-No frameworks or build step.
 
 ## Run it locally
 
-Download or clone the project, then open `index.html` in a browser.
-In VS Code, the Live Server extension reloads the page as you edit.
+Needs Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev       # development server with live reload
+npm run lint      # check the code
+npm run build     # production files in dist/
+npm run preview   # try the production build
+```
+
+## Run it with Docker
+
+```bash
+docker build -t portfolio .
+docker run -p 8080:80 portfolio
+```
+
+Then open http://localhost:8080.
 
 ## Project structure
 
 ```
-├── index.html          Page content
-├── css/styles.css      Theme and layout
-├── js/script.js        Trail animation, copy buttons, contact form
-└── assets/images/      Portrait and character art
+├── index.html            Page shell
+├── src/
+│   ├── data.ts           Text, skills, projects and links (edit this)
+│   ├── components/       Page sections, navigation and trail
+│   ├── hooks/            Current-section tracking
+│   └── index.css         Tailwind theme and custom styles
+├── public/images/        Portrait and character art
+├── .github/              CI, branch rules and Dependabot
+├── Dockerfile
+└── nginx.conf
 ```
 
 ## Note

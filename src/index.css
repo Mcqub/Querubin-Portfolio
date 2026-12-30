@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/* Theme: change these to restyle the whole site */
+@theme {
+  --color-bg: #0f1220;
+  --color-surface: #181c2f;
+  --color-line: #2c3150;
+  --color-text: #eceef8;
+  --color-muted: #a9aec9;
+  --color-accent: #f2c45a; /* quest gold */
+  --color-accent-2: #7fd6c2; /* mint */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --breakpoint-*: initial;
+  --breakpoint-xs: 561px;
+  --breakpoint-wide: 901px;
+}
+
+@layer base {
+  :root {
+    --nav-h: 64px;
+    --rail: 52px; /* width of the side trail */
+    color-scheme: dark;
+    @variant wide {
+      --rail: 180px;
+    }
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  body { background: var(--color-bg); color: var(--color-text); line-height: 1.65; }
+  :focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 3px; }
+}
+
+@layer components {
+  .section {
+    max-width: 1040px;
+    min-height: calc(100vh - var(--nav-h));
+    margin-inline: auto;
+    padding-block: 48px;
+    @variant xs {
+      padding-block: 80px;
+    }
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+    @variant wide {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+  }
+  .tag { font: 700 12px var(--font-mono); letter-spacing: 0.08em; color: var(--color-accent-2); }
+  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 14px; padding: 24px; }
+  .chip { font: 500 12px var(--font-mono); padding: 4px 9px; border: 1px solid var(--color-line); border-radius: 6px; color: var(--color-accent-2); }
+  .btn {
+    display: inline-block; padding: 10px 18px; border: 1px solid var(--color-line); border-radius: 8px;
+    font-size: 14px; font-weight: 600; text-align: center; cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--color-accent); }
+  .btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: #1a1503; }
+  .field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  .field input, .field textarea {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--color-line); border-radius: 8px;
+    background: var(--color-bg); font-size: 16px; font-weight: 400; resize: vertical;
+  }
+
+  /* ===== Side trail and character ===== */
+  .trail { position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: var(--rail); z-index: 20; pointer-events: none; }
+  .trail-base, .trail-done { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .trail-base { stroke: var(--color-line); stroke-dasharray: 2 10; }
+  .trail-done { stroke: var(--color-accent); }
+  .node { pointer-events: auto; cursor: pointer; }
+  .node rect { fill: var(--color-bg); stroke: var(--color-muted); stroke-width: 2; }
+  .node.reached rect { fill: var(--color-accent); stroke: var(--color-accent); }
+  .node text { display: none; fill: var(--color-muted); font: 700 10px var(--font-mono); }
+
+  /* Zero-size anchor that moves along the path */
+  .character { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+  .character img {
+    position: absolute; left: -22px; top: -36px; width: 44px; height: 44px; max-width: none;
+    object-fit: contain; animation: bob 2.2s ease-in-out infinite;
+  }
+
+  /* Small screens: the bubble sits beside the character, then fades so it doesn't cover text */
+  .bubble {
+    position: absolute; left: 26px; bottom: 2px; width: max-content; max-width: 190px;
+    padding: 7px 11px; border-radius: 8px; background: var(--color-text); color: var(--color-bg);
+    font: 500 12px/1.4 var(--font-mono); animation: flash 2.8s forwards;
+  }
+  .bubble::after {
+    content: ''; position: absolute; top: 50%; left: -12px; margin-top: -6px;
+    border: 6px solid transparent; border-right-color: var(--color-text);
+  }
+
+  @variant wide {
+    .node text { display: inline; }
+    /* The pixel art is shown at its true size, so keep it sharp */
+    .character img { left: -49px; top: -92px; width: 98px; height: 98px; image-rendering: pixelated; }
+    .bubble { left: -44px; bottom: 100px; max-width: 150px; animation: pop 0.3s ease; }
+    .bubble::after { top: 100%; left: 38px; margin-top: 0; border-color: var(--color-text) transparent transparent; }
+    /* Near the top of the trail the bubble flips below the character */
+    .near-top .bubble { bottom: auto; top: 24px; }
+    .near-top .bubble::after { top: auto; bottom: 100%; border-color: transparent transparent var(--color-text); }
+  }
+}
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.9); } }
+@keyframes flash { 0%, 90% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Still hide the small-screen bubble after a moment, without movement */
+  @media (width < 901px) {
+    .bubble { animation: flash 2.8s steps(1, end) forwards !important; }
+  }
+}
