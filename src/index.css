@@ -67,13 +67,13 @@
     background: var(--color-bg); font-size: 16px; font-weight: 400; resize: vertical;
   }
 
-  /* ===== Quest report popup ===== */
-  .report {
+  /* ===== Project popup ===== */
+  .popup {
     margin: auto; width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
     background: var(--color-surface); color: var(--color-text);
     border: 1px solid var(--color-accent); border-radius: 14px; animation: pop 0.25s ease;
   }
-  .report::backdrop { background: rgb(6 8 16 / 0.75); }
+  .popup::backdrop { background: rgb(6 8 16 / 0.75); }
 
   /* ===== Side trail and character ===== */
   .trail { position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: var(--rail); z-index: 20; pointer-events: none; }
