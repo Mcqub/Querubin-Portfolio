@@ -1,6 +1,26 @@
-# Weekly update checks. The site has no packages, so only GitHub Actions is tracked.
+# Weekly update checks. Every update pull request targets development.
 version: 2
 updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "development"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # typescript-eslint does not support these versions yet
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # keep the Node types on the same major version as the build
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "docker"
+    directory: "/"
+    target-branch: "development"
+    schedule:
+      interval: "weekly"
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "development"
