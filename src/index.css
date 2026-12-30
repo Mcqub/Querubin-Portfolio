@@ -25,7 +25,8 @@
       --rail: 180px;
     }
   }
-  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-gutter: stable; }
+  html:has(dialog[open]) { overflow: hidden; }
   body { background: var(--color-bg); color: var(--color-text); line-height: 1.65; }
   :focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 3px; }
 }
@@ -65,6 +66,14 @@
     width: 100%; padding: 11px 12px; border: 1px solid var(--color-line); border-radius: 8px;
     background: var(--color-bg); font-size: 16px; font-weight: 400; resize: vertical;
   }
+
+  /* ===== Quest report popup ===== */
+  .report {
+    margin: auto; width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+    background: var(--color-surface); color: var(--color-text);
+    border: 1px solid var(--color-accent); border-radius: 14px; animation: pop 0.25s ease;
+  }
+  .report::backdrop { background: rgb(6 8 16 / 0.75); }
 
   /* ===== Side trail and character ===== */
   .trail { position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: var(--rail); z-index: 20; pointer-events: none; }

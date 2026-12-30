@@ -35,6 +35,18 @@ export const skills = [
 
 export const tools = ['Git', 'GitHub', 'Figma', 'VS Code', 'Tailwind']
 
+/** Extra details for the quest report popup. Every field is optional. */
+export interface QuestReport {
+  /** What you did on the project */
+  role?: string
+  /** The hardest bug or problem, and how you solved it */
+  challenge?: string
+  /** What you learned */
+  learned?: string
+  /** File names inside public/images/projects/ */
+  screenshots?: string[]
+}
+
 export interface Project {
   name: string
   /** 1 = easy, 2 = medium, 3 = hard */
@@ -45,6 +57,7 @@ export interface Project {
   /** Leave out until you have a link: the button then says "Coming soon" */
   demo?: string
   repo?: string
+  report?: QuestReport
 }
 
 export const projects: Project[] = [
