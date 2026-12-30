@@ -25,8 +25,18 @@
       --rail: 180px;
     }
   }
+  /* Day mode replaces the theme colours above */
+  :root[data-theme='day'] {
+    color-scheme: light;
+    --color-bg: #fbf7ee;
+    --color-surface: #ffffff;
+    --color-line: #ddd3bd;
+    --color-text: #232338;
+    --color-muted: #55556e;
+    --color-accent: #8f6200; /* darker gold, readable on a light page */
+    --color-accent-2: #0f6f5f;
+  }
   html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); scrollbar-gutter: stable; }
-  html:has(dialog[open]) { overflow: hidden; }
   body { background: var(--color-bg); color: var(--color-text); line-height: 1.65; }
   :focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 3px; }
 }
@@ -60,20 +70,12 @@
     transition: transform 0.15s, border-color 0.15s;
   }
   .btn:hover { transform: translateY(-2px); border-color: var(--color-accent); }
-  .btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: #1a1503; }
+  .btn-primary { background: #f2c45a; border-color: #f2c45a; color: #1a1503; }
   .field { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
   .field input, .field textarea {
     width: 100%; padding: 11px 12px; border: 1px solid var(--color-line); border-radius: 8px;
     background: var(--color-bg); font-size: 16px; font-weight: 400; resize: vertical;
   }
-
-  /* ===== Project popup ===== */
-  .popup {
-    margin: auto; width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
-    background: var(--color-surface); color: var(--color-text);
-    border: 1px solid var(--color-accent); border-radius: 14px; animation: pop 0.25s ease;
-  }
-  .popup::backdrop { background: rgb(6 8 16 / 0.75); }
 
   /* ===== Side trail and character ===== */
   .trail { position: fixed; top: var(--nav-h); bottom: 0; left: 0; width: var(--rail); z-index: 20; pointer-events: none; }
@@ -127,3 +129,5 @@
     .bubble { animation: flash 2.8s steps(1, end) forwards !important; }
   }
 }
+
+:root[data-theme='day'] .node text { fill: var(--color-text); }
