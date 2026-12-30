@@ -1,4 +1,5 @@
 import { profile, sections } from '../data'
+import ThemeToggle from './ThemeToggle'
 
 export default function Nav({ active }: { active: number }) {
   return (
@@ -6,7 +7,8 @@ export default function Nav({ active }: { active: number }) {
       <a href="#home" className="hidden font-mono text-[15px] font-bold text-accent xs:block">
         &#9670; {profile.shortName}
       </a>
-      <nav aria-label="Primary" className="flex w-full justify-between gap-[clamp(12px,2.5vw,30px)] xs:w-auto">
+      <div className="flex w-full items-center gap-4 xs:w-auto xs:gap-6">
+      <nav aria-label="Primary" className="flex flex-1 justify-between gap-[clamp(10px,2.5vw,30px)]">
         {sections.map((section, i) => (
           <a
             key={section.id}
@@ -20,6 +22,8 @@ export default function Nav({ active }: { active: number }) {
           </a>
         ))}
       </nav>
+      <ThemeToggle />
+      </div>
     </header>
   )
 }

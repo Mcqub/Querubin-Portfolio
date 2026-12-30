@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, skills, tools } from '../data'
+import Extras from './Extras'
 import Section from './Section'
 
 export default function About() {
@@ -62,6 +63,7 @@ export default function About() {
           </ul>
         </div>
       </div>
+      <Extras />
     </Section>
   )
 }

@@ -24,6 +24,14 @@ export const profile = {
   ],
 }
 
+/** Put your resume in public/ and write its file name here, e.g. 'resume.pdf' */
+export const resume: string = ''
+
+/** `image` is optional: a picture inside public/certificates/ */
+export const certificates: { title: string; issuer: string; date?: string; image?: string }[] = [
+  { title: 'Foundations Skills Certification', issuer: 'Certificate of Completion · mabl University', image: 'mabl-foundations.png' },
+]
+
 /** level is 0 to 100 */
 export const skills = [
   { name: 'HTML & CSS', level: 85 },
@@ -48,7 +56,14 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  { name: 'Intara', difficulty: 2, tags: ['React', 'CSS', 'LocalStorage'] },
+  {
+    name: 'Intara',
+    difficulty: 2,
+    problem: 'Tourists in Intramuros often have difficulty finding reliable information about its attractions, routes, and responsible tourism practices.',
+    solution:
+      'A mobile application that offers maps and navigation, cultural information, travel tips, emergency hotlines, and reviews to promote responsible tourism.',
+    tags: ['Flutter', 'Dart', 'Firebase', 'Kotlin', 'REST API'],
+  },
   {
     name: 'Admin Intara',
     difficulty: 2,
@@ -65,8 +80,22 @@ export const projects: Project[] = [
     solution: 'A web and mobile system that handles booking, dispatch, trip completion and reports in one place.',
     tags: ['React', 'React Native', 'Nest JS', 'PostgreSQL', 'Docker'],
   },
-  { name: 'VoiceNote', difficulty: 1, tags: ['JavaScript', 'REST API'] },
-  { name: 'C-Guro', difficulty: 1, tags: ['JavaScript', 'REST API'] },
+  {
+    name: 'VoiceNote',
+    difficulty: 1,
+    problem: 'Users require a more efficient means of recording ideas and information without relying solely on manual typing.',
+    solution:
+      'A mobile application that converts speech into text and generates AI-powered summaries, while allowing users to search, edit, copy, and download their notes.',
+    tags: ['Flutter', 'Dart', 'Firebase', 'Kotlin', 'REST API'],
+  },
+  {
+    name: 'C-Guro',
+    difficulty: 1,
+    problem: 'Beginners find C programming concepts such as syntax, arrays, and loops difficult to understand and practice effectively.',
+    solution:
+      'A mobile application that reinforces C programming through interactive quizzes, instant feedback, and progress tracking in a simple, engaging interface.',
+    tags: ['Flutter', 'Dart', 'Supabase', 'Kotlin', 'REST API'],
+  },
 ]
 
 export const contact = {

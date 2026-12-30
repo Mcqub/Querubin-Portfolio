@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { projects, type Project } from '../data'
-import ProjectPopup from './ProjectPopup'
 import Section from './Section'
 
 const LEVELS = { 1: 'EASY', 2: 'MEDIUM', 3: 'HARD' }
@@ -21,17 +20,11 @@ function ProjectLink({ href, label, primary = false }: { href?: string; label: s
 
 function QuestCard({ project }: { project: Project }) {
   const { name, difficulty, problem, solution, tags, demo, repo } = project
-  const [open, setOpen] = useState(false)
 
   return (
-    <article className="card relative flex flex-col gap-3 transition hover:-translate-y-1 hover:border-accent">
+    <article className="card flex flex-col gap-3 transition hover:-translate-y-1 hover:border-accent">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <h3 className="text-lg font-bold">
-          {/* The invisible overlay makes the whole card open the popup */}
-          <button type="button" className="cursor-pointer text-left after:absolute after:inset-0" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-            {name}
-          </button>
-        </h3>
+        <h3 className="text-lg font-bold">{name}</h3>
         <p className="ml-auto font-mono text-xs font-bold whitespace-nowrap text-accent">
           {'★'.repeat(difficulty) + '☆'.repeat(3 - difficulty)} {LEVELS[difficulty]}
         </p>
@@ -47,12 +40,10 @@ function QuestCard({ project }: { project: Project }) {
           <li key={tag} className="chip">{tag}</li>
         ))}
       </ul>
-      {/* Sits above the overlay so the links stay clickable */}
-      <div className="relative z-10 mt-auto flex flex-wrap gap-3 self-start pt-2.5">
+      <div className="mt-auto flex flex-wrap gap-3 pt-2.5">
         <ProjectLink href={demo} label="Live Demo" primary />
         <ProjectLink href={repo} label="GitHub Repo" />
       </div>
-      {open && <ProjectPopup project={project} onClose={() => setOpen(false)} />}
     </article>
   )
 }

@@ -1,4 +1,4 @@
-import { profile } from '../data'
+import { profile, resume } from '../data'
 
 export default function Home() {
   return (
@@ -13,6 +13,13 @@ export default function Home() {
         <div className="mt-7 flex flex-wrap gap-3">
           <a className="btn btn-primary" href="#projects">View my quests</a>
           <a className="btn" href="#contact">Get in touch</a>
+          {resume ? (
+            <a className="btn" href={resume} download>Download Resume</a>
+          ) : (
+            import.meta.env.DEV && (
+              <button type="button" className="btn border-dashed" title="Sample: add your resume in src/data.ts">Download Resume (sample)</button>
+            )
+          )}
         </div>
       </div>
       <figure className="w-full max-w-[380px] justify-self-center rounded-[14px] border border-line bg-surface p-2.5 shadow-[14px_14px_0_rgb(242_196_90/.14)]">
